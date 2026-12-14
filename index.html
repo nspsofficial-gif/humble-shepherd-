@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Humble Shepherd – Farm-Fresh Goat Meat</title>
+<meta name="claude:search" content="Product menu page for Humble Shepherd, a farm brand selling fresh goat meat in different cuts such as biryani cut, curry cut, boneless, chops and keema. Visitors browse the cuts and plans, then send an enquiry on WhatsApp with cut, quantity and area. Green and gold look on a cream background. Similar to a simple WhatsApp catalog or butcher price list.">
+<style>
+:root{--bg:#faf6ec;--card:#ffffff;--text:#1f2a1f;--muted:#566256;--green:#2f6b3a;--gold:#a97a1f;--line:#e4dcc6;--btn-bg:#2f6b3a;--btn-text:#ffffff;--soft:#f1ead6;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121812;--card:#1b241b;--text:#eef2ea;--muted:#a6b3a4;--green:#6dbb7a;--gold:#d9ac4a;--line:#2d392d;--btn-bg:#6dbb7a;--btn-text:#0f1a10;--soft:#202b20;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121812;--card:#1b241b;--text:#eef2ea;--muted:#a6b3a4;--green:#6dbb7a;--gold:#d9ac4a;--line:#2d392d;--btn-bg:#6dbb7a;--btn-text:#0f1a10;--soft:#202b20;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5}
+.wrap{max-width:720px;margin:0 auto;padding:20px 16px 40px}
+header{text-align:center;padding:12px 0 8px}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:30px;margin:4px 0;color:var(--green)}
+.tag{color:var(--gold);font-weight:600;letter-spacing:.04em;margin:0}
+.sub{color:var(--muted);margin:8px 0 0}
+.note{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:16px 0;font-size:15px}
+h2{font-family:Georgia,serif;font-size:21px;margin:28px 0 10px}
+.grid{display:grid;grid-template-columns:1fr;gap:10px}
+@media (min-width:520px){.grid{grid-template-columns:1fr 1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:6px}
+.card h3{margin:0;font-size:17px}
+.card p{margin:0;color:var(--muted);font-size:14px;flex:1}
+.btn{display:inline-block;text-align:center;background:var(--btn-bg);color:var(--btn-text);text-decoration:none;border:0;border-radius:10px;padding:10px 14px;font-size:15px;font-weight:600;cursor:pointer;font-family:inherit}
+.btn.ghost{background:transparent;color:var(--green);border:1.5px solid var(--green)}
+.builder{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;display:grid;gap:10px}
+label{font-size:14px;font-weight:600;display:grid;gap:4px}
+select,input,textarea{width:100%;font:inherit;font-size:16px;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--text)}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:14px;color:var(--muted)}
+footer{margin-top:28px;text-align:center;color:var(--muted);font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<div style="font-size:40px" aria-hidden="true">🐐</div>
+<h1>Humble Shepherd</h1>
+<p class="tag">Pure Quality Meat</p>
+<p class="sub">Farm-fresh goat meat from Bidar, packed hygienically and delivered chilled to Bidar, Kalaburagi (Gulbarga) and Hyderabad.</p>
+</header>
+
+<div class="note">Early enquiries are open. Tell us the cut and quantity on WhatsApp, and we’ll confirm the price and delivery day.</div>
+
+<h2>Goat meat cuts</h2>
+<div class="grid" id="cuts"></div>
+
+<h2>Plans</h2>
+<div class="grid" id="plans"></div>
+
+<h2>Send your request</h2>
+<div class="builder">
+<label>Cut<select id="cut"></select></label>
+<label>Quantity (kg)<input id="qty" type="number" min="1" step="0.5" value="2" inputmode="decimal"></label>
+<label>Delivery area<select id="area"><option>Bidar</option><option>Kalaburagi (Gulbarga)</option><option>Hyderabad</option></select></label>
+<label>Your name<input id="name" type="text" placeholder="Name" autocomplete="name"></label>
+<label>Notes (optional)<textarea id="notes" rows="2" placeholder="Delivery day, special cut, function date"></textarea></label>
+<button class="btn" id="send" type="button">Send on WhatsApp</button>
+</div>
+
+<h2>Coming soon</h2>
+<div class="pills"><span class="pill">Chicken</span><span class="pill">Eggs</span><span class="pill">Ghee</span><span class="pill">Milk</span><span class="pill">Curd</span><span class="pill">Paneer</span><span class="pill">Khoa</span><span class="pill">Fish</span><span class="pill">Prawns</span><span class="pill">Vegetables</span></div>
+
+<footer>
+<p>Humble Shepherd · Chitta, Ghodamdalli road, Bidar</p>
+<p>Packed in food-grade pouches, carried chilled.</p>
+</footer>
+</div>
+<script>
+var NUM = "918549988600";
+function wa(text){ return "https://wa.me/" + NUM + "?text=" + encodeURIComponent(text); }
+var cuts = [
+["Biryani cut","Bone-in, medium pieces. Best for biryani and dum."],
+["Curry cut","Bone-in mix of leg, shoulder and ribs. For curries and korma."],
+["Mandi cut","Large leg or shoulder pieces for mandi."],
+["Boneless","Cubes from leg and shoulder. For kebab, boti and boneless biryani."],
+["Chops","Rib or loin chops for grill and tandoor."],
+["Leg (raan)","Whole leg, bone-in. For roast and special dishes."],
+["Keema","Fresh minced meat for seekh, rolls and keema."],
+["Ribs and neck","Rich bone-in cuts for soups and stews."],
+["Liver, kidney, heart","Cleaned and packed organ meat."],
+["Paya and head","Cleaned and ready for paya and nihari."]
+];
+var plans = [
+["Family subscription","Regular weekly or monthly packs for your home."],
+["Hotel and restaurant supply","Daily or weekly supply for kitchens, with delivery before opening."],
+["Function and wedding orders","Pre-booked quantity for events, whole goat or bulk cuts."]
+];
+function card(t, d, msg){
+  var el = document.createElement("div"); el.className = "card";
+  var h = document.createElement("h3"); h.textContent = t;
+  var p = document.createElement("p"); p.textContent = d;
+  var a = document.createElement("a"); a.className = "btn ghost"; a.textContent = "Ask on WhatsApp";
+  a.href = wa(msg); a.target = "_blank"; a.rel = "noopener";
+  el.appendChild(h); el.appendChild(p); el.appendChild(a); return el;
+}
+var cutsEl = document.getElementById("cuts"), plansEl = document.getElementById("plans"), sel = document.getElementById("cut");
+cuts.forEach(function(c){
+  cutsEl.appendChild(card(c[0], c[1], "Assalamu alaikum, I’d like to know the price and availability of goat meat: " + c[0] + "."));
+  var o = document.createElement("option"); o.textContent = c[0]; sel.appendChild(o);
+});
+plans.forEach(function(p){
+  plansEl.appendChild(card(p[0], p[1], "Assalamu alaikum, I’d like details about: " + p[0] + "."));
+});
+document.getElementById("send").addEventListener("click", function(){
+  var msg = "Assalamu alaikum, I’d like to order goat meat.\n" +
+    "Cut: " + sel.value + "\n" +
+    "Quantity: " + (document.getElementById("qty").value || "?") + " kg\n" +
+    "Area: " + document.getElementById("area").value + "\n" +
+    "Name: " + (document.getElementById("name").value || "-") + "\n" +
+    "Notes: " + (document.getElementById("notes").value || "-");
+  window.open(wa(msg), "_blank");
+});
+</script>
+</body>
+</html>
